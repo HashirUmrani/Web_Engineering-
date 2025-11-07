@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation</title>
+  <style>
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Validation Form</h2>
+<form onsubmit="return validateForm()">
+  Name: <input type="text" id="name"><br>
+  <span id="nameError" class="error"></span><br>
+
+  Password: <input type="password" id="password"><br>
+  <span id="passwordError" class="error"></span><br>
+
+  CNIC: <input type="text" id="cnic" placeholder="12345-1234567-1"><br>
+  <span id="cnicError" class="error"></span><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+  function validateForm() {
+    let isValid = true;
+
+    const name = document.getElementById("name").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const cnic = document.getElementById("cnic").value.trim();
+    const cnicPattern = /^\d{5}-\d{7}-\d{1}$/;
+
+    // Reset errors
+    document.getElementById("nameError").textContent = "";
+    document.getElementById("passwordError").textContent = "";
+    document.getElementById("cnicError").textContent = "";
+
+    if (name === "") {
+      document.getElementById("nameError").textContent = "Name is required.";
+      isValid = false;
+    }
+
+    if (password === "") {
+      document.getElementById("passwordError").textContent = "Password is required.";
+      isValid = false;
+    }
+
+    if (!cnicPattern.test(cnic)) {
+      document.getElementById("cnicError").textContent = "Enter a valid CNIC (e.g., 12345-1234567-1).";
+      isValid = false;
+    }
+
+    return isValid;
+  }
+</script>
+
+</body>
+</html>

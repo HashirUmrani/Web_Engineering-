@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Substring Finder</title>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      width: 300px;
+      gap: 15px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Find Substring</h2>
+
+  <form id="substringForm">
+    <input type="text" id="mainString" placeholder="Enter main string" required>
+    <input type="text" id="subString" placeholder="Enter substring to find" required>
+    <button type="submit">Check Substring</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    const form = document.getElementById('substringForm');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const mainString = document.getElementById('mainString').value;
+      const subString = document.getElementById('subString').value;
+
+      const index = mainString.indexOf(subString);
+
+      if (index !== -1) {
+        result.textContent = `Found at position ${index}`;
+      } else {
+        result.textContent = 'Substring not found';
+      }
+    });
+  </script>
+
+</body>
+</html>
